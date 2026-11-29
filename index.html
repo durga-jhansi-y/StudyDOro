@@ -791,7 +791,7 @@ const SCENES={
 let sceneKey='day';try{sceneKey=localStorage.getItem('sdscene')||'day';if(!SCENES[sceneKey])sceneKey='day'}catch(e){}
 const imgs={};
 function getImg(k){
-  if(!imgs[k]){const o={ok:false,im:new Image()};imgs[k]=o;o.im.onload=()=>{o.ok=true;if(k===sceneKey)build()};o.im.src=SCENES[k].src}
+  if(!imgs[k]){const o={ok:false,im:new Image()};imgs[k]=o;o.im.onload=()=>{o.ok=true;if(k===sceneKey)build();shown()};o.im.src=SCENES[k].src}
   return imgs[k];
 }
 function paintBg(g){
@@ -809,6 +809,9 @@ new ResizeObserver(build).observe(box);build();
 for(const k in SCENES){const b=document.createElement('button');b.dataset.s=k;b.style.backgroundImage=`url(${SCENES[k].src})`;
   const sp=document.createElement('span');sp.textContent=SCENES[k].label;b.appendChild(sp);$('#scenes').appendChild(b)}
 const menuBtn=$('#sceneBtn'),menuPanel=$('#scenes');
+menuBtn.style.display='none';
+document.querySelectorAll('.scenes button').forEach(b=>b.hidden=true);
+for(const k in SCENES)getImg(k);
 const setMenu=o=>{menuPanel.hidden=!o;menuBtn.setAttribute('aria-expanded',o)};
 menuBtn.onclick=e=>{e.stopPropagation();setMenu(menuPanel.hidden)};
 document.addEventListener('pointerdown',e=>{if(!menuPanel.hidden&&!e.target.closest('.scenemenu'))setMenu(false)});
@@ -817,6 +820,11 @@ document.querySelectorAll('.scenes button').forEach(b=>{
   b.classList.toggle('on',b.dataset.s===sceneKey);
   b.onclick=()=>{goScene(b.dataset.s);setMenu(false);resetAuto()};
 });
+function shown(){   // only offer backgrounds whose photo actually loaded
+  let any=false;
+  document.querySelectorAll('.scenes button').forEach(b=>{const ok=!!(imgs[b.dataset.s]&&imgs[b.dataset.s].ok);b.hidden=!ok;if(ok)any=true});
+  menuBtn.style.display=any?'':'none';
+}
 function markOn(){document.querySelectorAll('.scenes button').forEach(x=>x.classList.toggle('on',x.dataset.s===sceneKey))}
 function goScene(k){
   if(k===sceneKey)return;
@@ -826,7 +834,7 @@ function goScene(k){
 let autoScene=true,autoT=null;try{autoScene=localStorage.getItem('sdauto')!=='0'}catch(e){}
 function resetAuto(){
   clearInterval(autoT);
-  if(autoScene)autoT=setInterval(()=>{const ks=Object.keys(SCENES).filter(k=>k!==sceneKey);goScene(ks[(Math.random()*ks.length)|0])},120000);
+  if(autoScene)autoT=setInterval(()=>{const ks=Object.keys(SCENES).filter(k=>k!==sceneKey&&imgs[k]&&imgs[k].ok);if(ks.length)goScene(ks[(Math.random()*ks.length)|0])},120000);
 }
 {const lab=document.createElement('label');lab.className='auto';
  lab.innerHTML='<input type="checkbox"> New view every 2 minutes';
