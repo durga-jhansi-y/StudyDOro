@@ -1,0 +1,12 @@
+# third-party photos (not mine to redistribute); add your own to backgrounds/
+backgrounds/*
+!backgrounds/README.md
+# reference images used while designing
+ref*.jpg
+ref*.jpeg
+ref*.webp
+ref*.avif
+refernec.*
+landscape*
+# local tooling
+.claude/
