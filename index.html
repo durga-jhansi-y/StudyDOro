@@ -98,6 +98,12 @@ header p{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(
 .scenes[hidden]{display:none}
 .scenes .auto{grid-column:1/-1;display:flex;gap:8px;align-items:center;color:#fff;font:500 12px var(--sans);padding:2px 4px 6px;cursor:pointer}
 .locked #bodySvg{cursor:default}
+/* the tomato's invisible box hangs below the sill: only the tomato itself may catch the mouse */
+.scene,.scene *{pointer-events:none}
+#bodySvg .hit{pointer-events:all;cursor:grab}
+.locked #bodySvg .hit{cursor:default}
+#bodySvg.drag .hit{cursor:grabbing}
+.controls{position:relative;z-index:10}
 .scenes button{position:relative;height:74px;border:2px solid transparent;border-radius:12px;cursor:pointer;overflow:hidden;
   background-size:cover;background-position:center;color:#fff;font:600 12px var(--sans);text-align:left;padding:0}
 .scenes button span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
