@@ -20,17 +20,44 @@ I made this for my **finals**, as a **small personal project in one evening**. I
 - A thin progress bar so time is something you can *see*.
 - Breaks are part of the plan, with suggestions like "stretch, sip water, look out the window".
 
-## Run it
+## Use it
 
-No install, no build step. Just open `index.html` in a browser (Chrome, Edge or Firefox).
+**Online:** <https://durga-jhansi-y.github.io/StudyDOro/> works in any browser, on any computer or phone. Bookmark it! (Your last background and settings are remembered per browser.)
 
-If your background photos don't show up when opening the file directly, serve the folder instead:
+## Run it on your computer
+
+There's no install and no build step. Pick whichever you like:
+
+**1. Just open the file (easiest).** Double-click `index.html`. It opens in your browser and everything works, including the backgrounds, because the photos load from the `backgrounds/` folder next to it.
+
+**2. VS Code + Live Server (a `localhost` link that refreshes when you save).**
+1. Open VS Code, then **File → Open Folder** and choose this project's folder.
+2. Install the **Live Server** extension (Extensions icon on the left, search "Live Server", Install).
+3. Right-click `index.html` and choose **Open with Live Server**. Your browser opens at something like `http://127.0.0.1:5500`.
+
+**3. Python's built-in server (no extension).** Open a terminal in the project folder (in VS Code: **Terminal → New Terminal**) and run:
 
 ```bash
 python -m http.server 8765
 ```
 
-then visit <http://localhost:8765>.
+then visit <http://localhost:8765>. Press `Ctrl+C` in the terminal to stop it.
+
+**Don't have the files?** Download a fresh copy from GitHub:
+
+```bash
+git clone https://github.com/durga-jhansi-y/StudyDOro.git
+```
+
+**Changed something and want it online?** Run these in the project folder. GitHub Pages updates the live site within a minute or two:
+
+```bash
+git add -A
+git commit -m "describe what you changed"
+git push
+```
+
+Tip: if the page looks out of date after an update, press `Ctrl+F5` to skip your browser's saved copy.
 
 ## Keys
 
