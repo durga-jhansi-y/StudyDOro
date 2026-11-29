@@ -1,12 +1,10 @@
-# third-party photos (not mine to redistribute); add your own to backgrounds/
-backgrounds/*
-!backgrounds/README.md
-# reference images used while designing
-ref*.jpg
-ref*.jpeg
-ref*.webp
-ref*.avif
-refernec.*
-landscape*
+# reference images used while designing the tomato (project root only)
+/ref*.jpg
+/ref*.jpeg
+/ref*.webp
+/ref*.avif
+/refernec.*
+# watermarked stock preview: keep it out of the public repo
+backgrounds/ref7.webp
 # local tooling
 .claude/

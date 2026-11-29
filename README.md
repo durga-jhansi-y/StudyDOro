@@ -42,7 +42,9 @@ then visit <http://localhost:8765>.
 
 ## Backgrounds
 
-The photos aren't included in this repo (they're not mine to share). Put your own pictures in the [`backgrounds/`](backgrounds) folder and list them in the `SCENES` object near the bottom of `index.html`. Wide landscape photos at least ~1600px across look best. Without any photos it falls back to a simple drawn night city.
+The views in the [`backgrounds/`](backgrounds) folder are photos I picked off the web for this personal, non-commercial project. If one is yours and you'd like it removed, please open an issue and I'll take it down.
+
+To add your own: put wide landscape photos (ideally 1600px or wider) in that folder and list them in the `SCENES` object near the bottom of `index.html` (see [`backgrounds/README.md`](backgrounds/README.md)). Any photo that fails to load is simply left out of the menu, and with none at all it falls back to a simple drawn night city.
 
 ## Tech
 
